@@ -14,7 +14,7 @@ jobs:
         run: |
           sudo apt update
           sudo apt install debootstrap systemd-container -y
-          sudo debootstrap --arch=arm64 --variant=buildd --include=ca-certificates,curl,git,nano,python3,wget testing ./debian https://deb.debian.org/debian
+          sudo debootstrap --arch=arm64 --variant=buildd --include=bash-completion,ca-certificates,curl,git,nano,python3,wget testing ./debian https://deb.debian.org/debian
           sudo systemd-nspawn -D ./debian /bin/sh -c "apt update"
           sudo systemd-nspawn -D ./debian /bin/sh -c "apt modernize-sources -y"
           sudo tar --numeric-owner -cvpf debian.tar.xz -I 'xz -9e' -C debian/ --exclude='./dev/*' --exclude='./tmp/*' --exclude='./var/cache/*' .
