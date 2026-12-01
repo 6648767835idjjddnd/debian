@@ -13,11 +13,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sudo apt update
-          sudo apt install debootstrap systemd-container -y
-          sudo debootstrap --arch=arm64 --variant=buildd --include=bash-completion,ca-certificates,curl,git,nano,python3,wget testing ./debian https://deb.debian.org/debian
-          sudo systemd-nspawn -D ./debian /bin/sh -c "apt update"
-          sudo systemd-nspawn -D ./debian /bin/sh -c "apt modernize-sources -y"
-          sudo tar --numeric-owner -cvpf debian.tar.xz -I 'xz -9e' -C debian/ --exclude='./dev/*' --exclude='./tmp/*' --exclude='./var/cache/*' .
+          sudo apt install mmdebstrap gh xz -y
+          sudo mmdebstrap --variant=buildd --architectures=arm64 --components=main,contrib,non-free,non-free-firmware testing debian.tar http://deb.debian.org/debian
+          xz -9e debian.tar
           gh release delete debian --yes --cleanup-tag || true
           gh release create debian
           gh release upload debian debian.tar.xz
