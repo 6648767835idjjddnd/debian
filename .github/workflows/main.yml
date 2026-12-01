@@ -13,7 +13,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sudo apt update
-          sudo apt install mmdebstrap gh xz -y
+          sudo apt install mmdebstrap -y
           sudo mmdebstrap --variant=buildd --architectures=arm64 --components=main,contrib,non-free,non-free-firmware testing debian.tar http://deb.debian.org/debian
           xz -9e debian.tar
           gh release delete debian --yes --cleanup-tag || true
